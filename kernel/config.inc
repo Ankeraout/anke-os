@@ -1,0 +1,2 @@
+%define C_KERNEL_STACK_SIZE 0x1000
+%define C_KERNEL_OFFSET 0x10

@@ -1,5 +1,5 @@
 ASM := nasm
-ASMFLAGS := -Wall
+ASMFLAGS := -Wall -Wno-reloc-abs-word
 
 all: bin/anke-os.img
 
