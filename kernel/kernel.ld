@@ -19,6 +19,8 @@ SECTIONS {
     .text : {
         *(.text)
         *(.text.*)
+        *(.init)
+        *(.fini)
     } : text
 
     g_kernelTextEnd = .;
