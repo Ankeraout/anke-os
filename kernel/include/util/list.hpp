@@ -2,6 +2,7 @@
 #define __INCLUDE_UTIL_LIST_HPP__
 
 #include <cstddef>
+#include <cstdint>
 
 namespace kernel {
 namespace util {
@@ -14,7 +15,7 @@ struct LinkedListNode {
 
 template<typename T>
 class LinkedList {
-    public:
+public:
     LinkedList() :
     m_first(nullptr),
     m_last(nullptr),
@@ -147,6 +148,31 @@ class LinkedList {
         p_node->m_previous = p_newNode;
     }
 
+    void remap(void *p_oldBase, void *p_newBase) {
+        std::uintptr_t l_oldBase = reinterpret_cast<std::uintptr_t>(p_oldBase);
+        std::uintptr_t l_newBase = reinterpret_cast<std::uintptr_t>(p_newBase);
+        std::ptrdiff_t l_offset = l_newBase - l_oldBase;
+
+        if(this->m_first != nullptr) {
+            LinkedList::remapPointer(this->m_first, l_offset);
+        }
+
+        if(this->m_last != nullptr) {
+            LinkedList::remapPointer(this->m_last, l_offset);
+        }
+
+        LinkedListNode<T> *l_node = this->m_first;
+
+        while(l_node != nullptr) {
+            if(l_node->m_previous != nullptr) {
+                LinkedList::remapPointer(l_node->m_previous, l_offset);
+            }
+
+            LinkedList::remapPointer(l_node->m_next, l_offset);
+            l_node = l_node->m_next;
+        }
+    }
+
     bool remove(T p_data) {
         LinkedListNode<T> *l_node = this->find(p_data);
 
@@ -191,10 +217,19 @@ class LinkedList {
         }
     }
 
-    private:
+private:
     LinkedListNode<T> *m_first;
     LinkedListNode<T> *m_last;
     std::size_t m_length;
+
+    static void remapPointer(
+        LinkedListNode<T> *&p_node,
+        std::ptrdiff_t p_offset
+    ) {
+        p_node = reinterpret_cast<LinkedListNode<T> *>(
+            reinterpret_cast<std::uintptr_t>(p_node) + p_offset
+        );
+    }
 };
 }
 }

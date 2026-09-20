@@ -13,6 +13,7 @@ CFLAGS := \
 	-W -Wall -Wextra \
 	-std=gnu99 -pedantic-errors \
 	-g3 -Og \
+	-fno-exceptions -fno-rtti \
 	-ffreestanding -fno-stack-protector -fno-stack-check -fno-lto -fno-pie -fno-pic -nostdlib -mno-red-zone -mno-80387 -mno-mmx -mno-sse -mno-sse2 -mno-3dnow -mabi=sysv -mcmodel=kernel -march=x86-64 -m64 \
 	-Iinclude -I../limine-protocol/include \
 	-DCONFIG_ARCH_AMD64 \
@@ -24,6 +25,7 @@ CXXFLAGS := \
 	-W -Wall -Wextra \
 	-std=gnu++20 -pedantic-errors \
 	-g3 -Og \
+	-fno-exceptions -fno-rtti \
 	-ffreestanding -fno-stack-protector -fno-stack-check -fno-lto -fno-pie -fno-pic -nostdlib -mno-red-zone -mno-80387 -mno-mmx -mno-sse -mno-sse2 -mno-3dnow -mabi=sysv -mcmodel=kernel -march=x86-64 -m64 \
 	-Iinclude -I../limine-protocol/include \
 	-DCONFIG_ARCH_AMD64 \

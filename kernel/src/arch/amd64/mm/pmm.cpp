@@ -27,6 +27,8 @@ int kernel::mm::pmm::init(void) {
     const bootstrap::Information *l_information =
         bootstrap::getInformation();
 
+    g_pmm_hhdm = l_information->m_hhdm;
+
     for(
         int l_index = l_information->m_memoryMap.m_memoryMapLength - 1;
         l_index >= 0;
@@ -121,4 +123,9 @@ void kernel::mm::pmm::free(void *p_ptr, std::size_t p_size) {
         
         tryMergeNodes(l_newNode);
     }
+}
+
+void kernel::mm::pmm::setHhdm(void *p_hhdm) {
+    s_map.remap(g_pmm_hhdm, p_hhdm);
+    g_pmm_hhdm = p_hhdm;
 }

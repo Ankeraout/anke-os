@@ -22,5 +22,5 @@ section .bss
 align 8
 
 s_kernelStackTop:
-    resb 4096
+    resb 16384
 s_kernelStackBottom:
