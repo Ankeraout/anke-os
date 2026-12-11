@@ -36,6 +36,8 @@ public:
     virtual int getPhysicalAddress(void *&p_pptr, void *p_vptr) = 0;
     virtual int use(void) = 0;
 };
+
+IContext &getKernelContext();
 }
 }
 }

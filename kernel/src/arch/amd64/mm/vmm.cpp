@@ -276,8 +276,10 @@ int Context::alloc(void *&p_addr, std::size_t p_size, int p_flags) {
     bool l_requireKernel = (p_flags & 1) == C_ALLOC_KERNEL;
     
     while(l_node != nullptr) {
-        bool l_isKernel =
-            (reinterpret_cast<std::uintptr_t>(p_addr) & (1UL << 63UL)) != 0UL;
+        bool l_isKernel = (
+            reinterpret_cast<std::uintptr_t>(l_node->m_data.m_ptr)
+            & (1UL << 63UL)
+        ) != 0UL;
         
         if(l_requireKernel ^ l_isKernel) {
             continue;
@@ -653,6 +655,10 @@ void Context::tryMergeNodes(
         p_list.removeNode(l_nodeToFree, false);
         this->m_rangePool.addNode(l_nodeToFree);
     }
+}
+
+IContext &getKernelContext() {
+    return s_kernelContext;
 }
 }
 }
